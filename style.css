@@ -1,0 +1,168 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#050816;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* Navigation */
+
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:20px 10%;
+}
+
+nav h1{
+    color:cyan;
+}
+
+nav ul{
+    display:flex;
+    list-style:none;
+    gap:25px;
+}
+
+nav a{
+    color:white;
+    text-decoration:none;
+}
+
+/* Hero */
+
+.hero{
+    min-height:90vh;
+    display:flex;
+    justify-content:space-around;
+    align-items:center;
+    padding:50px;
+    perspective:1000px;
+}
+
+.hero-content{
+    width:45%;
+}
+
+.hero-content h2{
+    font-size:3rem;
+    color:cyan;
+}
+
+.hero-content p{
+    margin:20px 0;
+    line-height:1.8;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    background:cyan;
+    color:black;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+/* 3D Robot */
+
+.hero-image{
+    animation:float 4s ease-in-out infinite;
+}
+
+.hero-image img{
+    width:350px;
+    border-radius:20px;
+
+    transform:rotateY(-15deg) rotateX(5deg);
+
+    transition:0.6s;
+
+    filter:
+    drop-shadow(0 0 20px cyan)
+    drop-shadow(0 0 40px cyan);
+}
+
+.hero-image img:hover{
+    transform:
+    rotateY(15deg)
+    rotateX(-5deg)
+    scale(1.05);
+}
+
+/* Floating Animation */
+
+@keyframes float{
+
+    0%,100%{
+        transform:translateY(0);
+    }
+
+    50%{
+        transform:translateY(-20px);
+    }
+}
+
+/* 3D Card */
+
+.cyber-card{
+    margin-top:40px;
+    width:300px;
+    padding:20px;
+
+    background:rgba(255,255,255,0.08);
+
+    border:1px solid cyan;
+
+    backdrop-filter:blur(10px);
+
+    transform-style:preserve-3d;
+
+    transform:
+    rotateX(10deg)
+    rotateY(-10deg);
+
+    transition:0.5s;
+}
+
+.cyber-card:hover{
+    transform:
+    rotateX(0deg)
+    rotateY(0deg)
+    scale(1.05);
+}
+
+.cyber-card h3{
+    color:cyan;
+    margin-bottom:10px;
+}
+
+/* Responsive */
+
+@media(max-width:768px){
+
+    .hero{
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .hero-content{
+        width:100%;
+    }
+
+    .hero-image img{
+        width:280px;
+        margin-top:30px;
+    }
+
+    nav{
+        flex-direction:column;
+        gap:15px;
+    }
+}
